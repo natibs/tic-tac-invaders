@@ -1,8 +1,8 @@
-export type Mark = "X" | "O";
-export type Cell = Mark | null;
-export type Board = Cell[];
+import { Board, Mark, WinResult } from '../models/game.model';
 
-export const EMPTY_BOARD: Board = Array(9).fill(null);
+export function emptyBoard(): Board {
+  return Array(9).fill(null);
+}
 
 const LINES = [
   [0, 1, 2],
@@ -14,11 +14,6 @@ const LINES = [
   [0, 4, 8],
   [2, 4, 6],
 ];
-
-export interface WinResult {
-  mark: Mark;
-  line: number[];
-}
 
 export function checkWinner(board: Board): WinResult | null {
   for (const line of LINES) {
@@ -60,7 +55,7 @@ export function computerMove(board: Board, aiMark: Mark): number {
   for (const idx of CELL_PRIORITY) {
     if (board[idx] === null) return idx;
   }
-  throw new Error("computerMove called on a full board");
+  throw new Error('computerMove called on a full board');
 }
 
 export function scoreForWin(moves: number): number {

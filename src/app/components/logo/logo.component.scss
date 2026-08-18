@@ -1,0 +1,52 @@
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 1rem 0;
+}
+
+.logoInvader {
+  color: var(--fg);
+  filter: drop-shadow(0 0 6px var(--fg));
+  flex: none;
+  animation: invaderBob 1s steps(2, jump-none) infinite;
+}
+
+.logoInvaderDelayed {
+  animation-delay: 0.5s;
+}
+
+@keyframes invaderBob {
+  0%,
+  50% {
+    transform: translateY(0);
+  }
+  51%,
+  100% {
+    transform: translateY(3px);
+  }
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.logoLine {
+  font-size: clamp(0.9rem, 4vw, 1.4rem);
+  text-shadow: var(--glow);
+  letter-spacing: 2px;
+}
+
+.logoLineAccent {
+  color: var(--bg);
+  background: var(--fg);
+  padding: 0.25rem 0.5rem;
+  margin-top: 0.4rem;
+  box-shadow: var(--glow);
+}

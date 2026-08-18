@@ -1,0 +1,8 @@
+<div class="overlay">
+  <div class="modal">
+    <h2>CHOOSE OPPONENT</h2>
+    <button type="button" class="btn" (click)="modeSelected.emit('cpu')">🤖 VS COMPUTER</button>
+    <button type="button" class="btn" (click)="modeSelected.emit('2p')">👥 VS HUMAN</button>
+    <button type="button" class="btn btnGhost" (click)="cancelled.emit()">CANCEL</button>
+  </div>
+</div>

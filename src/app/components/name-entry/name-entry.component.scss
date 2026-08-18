@@ -1,0 +1,45 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+h2 {
+  font-size: 0.9rem;
+  text-shadow: var(--glow);
+  margin: 0;
+}
+
+.scoreLine {
+  font-size: 0.65rem;
+  opacity: 0.85;
+}
+
+.initials {
+  display: flex;
+  gap: 1rem;
+}
+
+.initialSlot {
+  width: 3rem;
+  height: 3.6rem;
+  border: 3px solid var(--fg-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  text-shadow: var(--glow);
+}
+
+.initialSlot.activeSlot {
+  border-color: var(--fg);
+  animation: hardBlink 0.5s steps(1, jump-none) infinite;
+}
+
+@keyframes hardBlink {
+  50% {
+    opacity: 0.4;
+  }
+}

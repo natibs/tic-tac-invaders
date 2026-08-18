@@ -1,0 +1,21 @@
+<div class="screen">
+  <app-logo />
+
+  <app-leaderboard-panel
+    [entries]="leaderboard.entries()"
+    [highlightEntry]="leaderboard.lastAdded()"
+  />
+
+  <button type="button" class="btn btnPrimary blinkSlow" (click)="openOpponentSelect()">
+    ▶ PLAY
+  </button>
+
+  <p class="hint">A LOCAL 2-PLAYER OR VS-CPU ARCADE GAME</p>
+</div>
+
+@if (showOpponentSelect()) {
+  <app-opponent-select-dialog
+    (modeSelected)="chooseOpponent($event)"
+    (cancelled)="closeOpponentSelect()"
+  />
+}

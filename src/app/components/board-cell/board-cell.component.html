@@ -1,0 +1,11 @@
+<button
+  type="button"
+  class="cell"
+  [class.markX]="mark() === 'X'"
+  [class.markO]="mark() === 'O'"
+  [class.winCell]="isWinCell()"
+  [disabled]="disabled()"
+  (click)="cellClick.emit()"
+>
+  {{ mark() }}
+</button>

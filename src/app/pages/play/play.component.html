@@ -1,0 +1,15 @@
+<div class="screen">
+  @if (phase() === 'playing') {
+    <div class="gameHeader">
+      <button type="button" class="btn btnGhost btnSmall" (click)="quitToMenu()">‹ MENU</button>
+    </div>
+    <app-game-board />
+  } @else if (pendingScore(); as pending) {
+    <app-name-entry
+      [score]="pending.score"
+      [moves]="pending.moves"
+      [isNewHigh]="isNewHigh()"
+      (confirmed)="onInitialsConfirmed($event)"
+    />
+  }
+</div>

@@ -4,8 +4,8 @@
     {
       "name": "tic-tac-invaders",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
-      "port": 5173
+      "runtimeArgs": ["run", "start", "--", "--port", "4400"],
+      "port": 4400
     }
   ]
 }

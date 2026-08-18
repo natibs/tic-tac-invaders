@@ -1,0 +1,13 @@
+<div class="leaderboard">
+  <h2>HIGH SCORES</h2>
+  <ol>
+    @for (entry of entries(); track entry; let i = $index) {
+      <li [class.highlight]="entry === highlightEntry()">
+        <span class="lbRank">{{ i + 1 }}</span>
+        <span class="lbInitials">{{ entry.initials }}</span>
+        <span class="lbScore">{{ entry.score }}</span>
+        <span class="lbTag">{{ entry.opponent === 'CPU' ? 'VS CPU' : 'VS 2P' }}</span>
+      </li>
+    }
+  </ol>
+</div>

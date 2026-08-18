@@ -1,0 +1,12 @@
+<div class="gameStatus">{{ gameState.statusText() }}</div>
+
+<div class="board">
+  @for (mark of gameState.board(); track $index; let i = $index) {
+    <app-board-cell
+      [mark]="mark"
+      [disabled]="isDisabled(i)"
+      [isWinCell]="isWinCell(i)"
+      (cellClick)="onCellClick(i)"
+    />
+  }
+</div>

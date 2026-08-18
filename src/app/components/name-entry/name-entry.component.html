@@ -1,0 +1,15 @@
+<h2 class="blinkSlow">{{ isNewHigh() ? 'NEW HIGH SCORE!' : 'YOU WIN!' }}</h2>
+
+<p class="scoreLine">{{ moves() }} MOVES · SCORE {{ score() }}</p>
+
+<p>ENTER YOUR INITIALS</p>
+
+<div class="initials">
+  @for (letter of initials(); track $index; let i = $index) {
+    <div class="initialSlot" [class.activeSlot]="i === cursor()">{{ letter }}</div>
+  }
+</div>
+
+<p class="hint">◄ ► SELECT &nbsp; ▲ ▼ LETTER &nbsp; OR TYPE &nbsp; ENTER TO CONFIRM</p>
+
+<button type="button" class="btn btnPrimary" (click)="submit()">CONFIRM</button>
